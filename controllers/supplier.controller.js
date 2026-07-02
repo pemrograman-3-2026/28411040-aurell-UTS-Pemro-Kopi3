@@ -27,6 +27,14 @@ export const update = async (req, res) => {
 }
 
 export const remove = async (req, res) => {
-  await prisma.supplier.delete({ where: { id: parseInt(req.params.id) } })
-  res.json({ message: 'Supplier dihapus!' })
+  try {
+    await prisma.supplier.delete({ where: { id: parseInt(req.params.id) } })
+    res.json({ message: 'Supplier dihapus!' })
+  } catch (error) {
+    console.error("Delete Supplier Error:", error)
+    if (error.code === 'P2003') {
+      return res.status(400).json({ message: 'Gagal menghapus supplier: Supplier ini masih digunakan oleh data produk kopi.' })
+    }
+    res.status(500).json({ message: 'Gagal menghapus supplier: ' + error.message })
+  }
 }

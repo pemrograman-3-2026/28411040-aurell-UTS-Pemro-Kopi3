@@ -28,7 +28,7 @@ model User {
 model Kategori {
   id     Int     @id @default(autoincrement()) @map("id_kategori")
   name   String  @unique
-  guitars Guitar[]
+  kopis  Kopi[]
 
   @@map("categories")
 }
@@ -38,18 +38,18 @@ model Supplier {
   name   String  @unique
   city   String?
   phone  String?
-  guitars Guitar[]
+  kopis  Kopi[]
 
   @@map("suppliers")
 }
 
-model Guitar {
-  id               Int               @id @default(autoincrement()) @map("id_guitar")
+model Kopi {
+  id               Int               @id @default(autoincrement()) @map("id_kopi")
   name             String
   brand            String
   type             String 
-  year             Int?
-  color            String?
+  strings          Int?
+  description      String?
   price            Int
   stock            Int               @default(0)
   imageUrl         String?
@@ -61,7 +61,7 @@ model Guitar {
   updatedAt        DateTime          @updatedAt
   transactionItems TransactionItem[]
 
-  @@map("guitars")
+  @@map("kopi")
 }
 
 model Transaction {
@@ -79,12 +79,12 @@ model Transaction {
 model TransactionItem {
   id             Int         @id @default(autoincrement()) @map("id_transaction_item")
   id_transaction Int
-  id_guitar      Int
+  id_kopi        Int
   quantity       Int
   price          Int
   subtotal       Int
   transaction    Transaction @relation(fields: [id_transaction], references: [id])
-  guitar         Guitar      @relation(fields: [id_guitar], references: [id]) 
+  kopi           Kopi        @relation(fields: [id_kopi], references: [id]) 
 
   @@map("transaction_items")
 }

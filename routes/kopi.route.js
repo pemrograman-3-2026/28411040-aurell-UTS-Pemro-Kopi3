@@ -1,7 +1,7 @@
 import express from 'express'
 import multer from 'multer'
 import path from 'path'
-import { getAll, getById, getStokMenipis, create, update, remove } from '../controllers/guitar.controller.js'
+import { getAll, getById, getStokMenipis, create, update, remove } from '../controllers/kopi.controller.js'
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {

@@ -2,7 +2,7 @@ import { prisma } from '../lib/prisma.js'
 
 export const getAll = async (req, res) => {
   const data = await prisma.transaction.findMany({
-    include: { user: true, items: { include: { guitar: true } } }
+    include: { user: true, items: { include: { kopi: true } } }
   })
   res.json({ message: 'OK', data })
 }
@@ -10,7 +10,7 @@ export const getAll = async (req, res) => {
 export const getByUser = async (req, res) => {
   const data = await prisma.transaction.findMany({
     where: { id_user: parseInt(req.params.id_user) },
-    include: { items: { include: { guitar: true } } }
+    include: { items: { include: { kopi: true } } }
   })
   res.json({ message: 'OK', data })
 }
@@ -18,7 +18,7 @@ export const getByUser = async (req, res) => {
 export const getById = async (req, res) => {
   const data = await prisma.transaction.findUnique({
     where: { id: parseInt(req.params.id) },
-    include: { user: true, items: { include: { guitar: true } } }
+    include: { user: true, items: { include: { kopi: true } } }
   })
   if (!data) return res.status(404).json({ message: 'Transaction Not Found' })
   res.json({ message: 'OK', data })
@@ -28,14 +28,14 @@ export const create = async (req, res) => {
   const { id_user, items } = req.body
 
   const itemsWithPrice = await Promise.all(items.map(async (item) => {
-    const guitar = await prisma.guitar.findUnique({ where: { id: item.id_guitar } })
-    if (!guitar) throw new Error(`Guitar id ${item.id_guitar} tidak ditemukan`)
-    if (guitar.stock < item.quantity) throw new Error(`Stok ${guitar.name} tidak cukup`)
+    const kopi = await prisma.kopi.findUnique({ where: { id: item.id_kopi } })
+    if (!kopi) throw new Error(`Kopi id ${item.id_kopi} tidak ditemukan`)
+    if (kopi.stock < item.quantity) throw new Error(`Stok ${kopi.name} tidak cukup`)
     return {
-      id_guitar: item.id_guitar,
+      id_kopi: item.id_kopi,
       quantity: item.quantity,
-      price: guitar.price,
-      subtotal: guitar.price * item.quantity
+      price: kopi.price,
+      subtotal: kopi.price * item.quantity
     }
   }))
 
@@ -47,12 +47,12 @@ export const create = async (req, res) => {
       totalPrice,
       items: { create: itemsWithPrice }
     },
-    include: { items: { include: { guitar: true } } }
+    include: { items: { include: { kopi: true } } }
   })
 
   await Promise.all(itemsWithPrice.map(item =>
-    prisma.guitar.update({
-      where: { id: item.id_guitar },
+    prisma.kopi.update({
+      where: { id: item.id_kopi },
       data: { stock: { decrement: item.quantity } }
     })
   ))

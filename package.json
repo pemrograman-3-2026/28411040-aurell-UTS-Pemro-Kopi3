@@ -1,7 +1,7 @@
 {
   "type": "module",
-  "description": "Guitar Market Application for UTS Pemrograman 3",
-  "author": "Abyan",
+  "description": "Kopi Market Application for UTS Pemrograman 3",
+  "author": "Aurell",
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.8.0",
     "@prisma/client": "^7.8.0",

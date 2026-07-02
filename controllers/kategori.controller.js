@@ -29,7 +29,15 @@ export const update = async (req, res) => {
 }
 
 export const remove = async (req, res) => {
-  const { id } = req.params
-  await prisma.kategori.delete({ where: { id: parseInt(id) } })
-  res.json({ message: 'Kategori dihapus!' })
+  try {
+    const { id } = req.params
+    await prisma.kategori.delete({ where: { id: parseInt(id) } })
+    res.json({ message: 'Kategori dihapus!' })
+  } catch (error) {
+    console.error("Delete Kategori Error:", error)
+    if (error.code === 'P2003') {
+      return res.status(400).json({ message: 'Gagal menghapus kategori: Kategori ini masih digunakan oleh data produk kopi.' })
+    }
+    res.status(500).json({ message: 'Gagal menghapus kategori: ' + error.message })
+  }
 }
